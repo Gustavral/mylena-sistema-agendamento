@@ -153,7 +153,7 @@ app.post('/api/admin/setup', async (req, res) => {
   else db.mem.admin_users.push({ id: 1, password_hash: hash });
   const token = crypto.randomBytes(32).toString('hex');
   await storeToken(token);
-  res.cookie('mylena_admin', token, { httpOnly: true, sameSite: 'lax', maxAge: 30 * 24 * 3600 * 1000, path: '/' });
+  res.cookie('mylena_admin', token, { httpOnly: true, sameSite: 'lax', path: '/' }); // cookie de sessão: sem maxAge, morre ao fechar o navegador
   res.json({ ok: true });
 });
 app.post('/api/admin/login', async (req, res) => {
@@ -163,7 +163,7 @@ app.post('/api/admin/login', async (req, res) => {
     return res.status(401).json({ error: 'Senha incorreta.' });
   const token = crypto.randomBytes(32).toString('hex');
   await storeToken(token);
-  res.cookie('mylena_admin', token, { httpOnly: true, sameSite: 'lax', maxAge: 30 * 24 * 3600 * 1000, path: '/' });
+  res.cookie('mylena_admin', token, { httpOnly: true, sameSite: 'lax', path: '/' }); // cookie de sessão: sem maxAge, morre ao fechar o navegador
   res.json({ ok: true });
 });
 app.post('/api/admin/logout', async (req, res) => {
