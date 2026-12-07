@@ -10,6 +10,15 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="/styles.css" />
+    <style>
+      /* Scroll-reveal: só blocos estáticos. O estado inicial é aplicado via JS
+         (classe .reveal-init); sem JS, tudo fica visível normalmente. */
+      .reveal-init { opacity: 0; transform: translateY(18px); transition: opacity 0.65s ease, transform 0.65s ease; }
+      .reveal-init.revealed { opacity: 1; transform: none; }
+      @media (prefers-reduced-motion: reduce) {
+        .reveal-init { opacity: 1 !important; transform: none !important; transition: none !important; }
+      }
+    </style>
   </head>
 
 
@@ -409,5 +418,35 @@
     </div>
 
     <script src="/app.js"></script>
+    <script>
+      // Scroll-reveal apenas em blocos estáticos (hero, títulos, infos, galeria,
+      // textos do cancelamento). Nada interativo é animado: botões de serviço,
+      // calendário, horários, formulários e a área admin ficam de fora.
+      (function () {
+        if (!('IntersectionObserver' in window)) return;
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        var seletor = '.hero .wrap > div, .hero-photo, .sec-head, .dezembro-banner, ' +
+          '.agenda-bloco, .agenda-nota, .info-list li, .galeria figure, ' +
+          '#sobre .wrap > *, .cancelar h3, .cancelar .cancelar-txt';
+        var alvos = Array.prototype.slice.call(document.querySelectorAll(seletor));
+        if (!alvos.length) return;
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('revealed');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        alvos.forEach(function (el) {
+          el.classList.add('reveal-init');
+          io.observe(el);
+        });
+        // Leve cascata nas fotos da galeria
+        Array.prototype.forEach.call(document.querySelectorAll('.galeria figure'), function (fig, i) {
+          fig.style.transitionDelay = (i % 5) * 90 + 'ms';
+        });
+      })();
+    </script>
   </body>
 </html>
