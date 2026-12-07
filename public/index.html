@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio Mylena Sophia — Agendamento</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="sub">Nail Designer · Iguaba Grande</div>
+  <h1>Studio <em>Mylena Sophia</em></h1>
+  <p>Seu estilo, sua beleza, suas unhas.</p>
+</header>
+
+<section class="hero">
+  <p>Nail designer em <b>Iguaba Grande</b>, especialista em <b>Molde Russo</b> e <b>Molde F1</b>. Um espaço pensado para você cuidar das suas unhas, elevar sua autoestima e viver um momento especial de autocuidado.</p>
+  <p><b>Quem te atende:</b> Mylena Sophia</p>
+</section>
+
+<h2>Serviços do studio</h2>
+<div class="card"><p>Toque em um serviço para adicionar ao seu pedido — dá para escolher mais de um de uma vez.</p>
+<div class="chips" id="services">Carregando…</div></div>
+
+<h2>Agenda de janeiro</h2>
+<div class="card" id="agenda">Dezembro está fechado, sem vagas.</div>
+<div class="card"><div class="cal" id="calendar"></div>
+<p class="note">Toque em um dia rosa para selecionar a data. Dias cinzentos estão bloqueados. Em Paracambi: 22, 23 e 24 de janeiro.</p></div>
+
+<h2>Marcar horário</h2>
+<div class="card">
+  <p>Escolha os serviços, toque em um dia disponível no calendário e deixe seu nome no final. Leva menos de um minuto.</p>
+  <h3>Seus serviços</h3>
+  <div id="cart">Nenhum serviço escolhido ainda.</div>
+  <form id="booking-form">
+    <label>Dia — toque em um dia disponível</label>
+    <label>Horário — de 2 em 2 horas, toque para escolher</label>
+    <div class="chips" id="hours"></div>
+    <p class="note">Atendimentos de 2 em 2 horas, com pausa para almoço das 13h às 14h30. O último atendimento começa às 18:30. <b>Atenção: o horário pode sofrer atraso dependendo do procedimento.</b> Cada atendimento leva em média 2 horas.</p>
+    <label for="name">Seu nome</label>
+    <input id="name" required maxlength="80" placeholder="Seu nome">
+    <label for="wa">Seu WhatsApp</label>
+    <input id="wa" required maxlength="30" placeholder="(21) 99999-9999">
+    <p style="margin-top:14px"><button class="cta" type="submit">Enviar agendamento</button></p>
+  </form>
+  <div id="done"></div>
+  <p class="note">Dezembro fechado, sem vagas — agendamentos só para os dias disponíveis de janeiro. A Mylena confirma a disponibilidade com você no WhatsApp.</p>
+</div>
+
+<div class="card">
+  <h3>Onde fica</h3>
+  <p>Rua José Carlos Telles da Silva (condomínio Triplex)<br>Iguaba Grande – RJ</p>
+  <h3>Horários</h3>
+  <p>Das 9h às 19h, com atendimentos de 2 em 2 horas: 09:00, 11:00, 14:30, 16:30 e 18:30 — pausa para almoço das 13h às 14h30 (o último atendimento começa às 18h30).</p>
+  <p><a href="https://wa.me/5521998555455" target="_blank">Falar com a Mylena no WhatsApp: (21) 99855-5455</a></p>
+</div>
+
+<div class="card">
+  <h3>Precisa cancelar?</h3>
+  <p>Como a confirmação é feita pela Mylena no WhatsApp, o cancelamento também é confirmado por ela lá. Depois que ela confirmar o cancelamento, seu horário volta a ficar disponível para outra cliente.</p>
+</div>
+
+<section class="admin">
+  <h2>Área da Mylena</h2>
+  <div class="card" id="admin-box">Carregando…</div>
+</section>
+</div>
+<script src="/app.js"></script>
+</body>
+</html>
