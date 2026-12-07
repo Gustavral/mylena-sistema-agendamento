@@ -7,7 +7,10 @@ const $ = s => document.querySelector(s);
 async function load() {
   const r = await fetch('/api/availability?from=2027-01-01&to=2027-01-31');
   const data = await r.json();
-  slots = data.slots || SLOTS_FALLBACK; days = data.days || [];
+  slots = data.slots || SLOTS_FALLBACK;
+  // O Postgres devolve DATE como ISO (2027-01-05T00:00:00.000Z); normalizar para AAAA-MM-DD
+  // para o calendário, os horários e a área da Mylena encontrarem os dias.
+  days = (data.days || []).map(d => ({ ...d, date: String(d.date).slice(0, 10) }));
   services = await (await fetch('/api/services')).json();
   renderServices(); renderCalendar(); renderHours();
 }
