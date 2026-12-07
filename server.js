@@ -21,14 +21,23 @@ function seedMemory() {
 }
 seedMemory();
 
+// Datas do Postgres chegam como timestamp ISO ("2027-01-05T00:00:00.000Z").
+// A API devolve sempre YYYY-MM-DD, que é o formato que o frontend compara.
+function normDate(v) {
+  if (!v) return v;
+  if (v instanceof Date) return v.toISOString().slice(0, 10);
+  return String(v).slice(0, 10);
+}
+function normRow(r) { if (r && r.date !== undefined) r.date = normDate(r.date); return r; }
+
 async function getServices() {
   if (db.useDb) return (await db.query('SELECT * FROM services WHERE active = true ORDER BY sort_order')).rows;
   return db.mem.services.filter(s => s.active);
 }
 async function getAvailability(from, to) {
   if (db.useDb) {
-    const r = await db.query('SELECT * FROM availability WHERE date >= $1 AND date <= $2 ORDER BY date', [from, to]);
-    return r.rows;
+    const r = await db.query("SELECT id, to_char(date, 'YYYY-MM-DD') AS date, city, status, blocked_times FROM availability WHERE date >= $1 AND date <= $2 ORDER BY date", [from, to]);
+    return r.rows.map(normRow);
   }
   return db.mem.availability.filter(a => a.date >= from && a.date <= to);
 }
@@ -46,20 +55,20 @@ async function createBooking(b) {
       `INSERT INTO bookings (client_name, client_whatsapp, services, total_cents, date, time, status)
        VALUES ($1,$2,$3,$4,$5,$6,'pendente') RETURNING *`,
       [b.client_name, b.client_whatsapp, JSON.stringify(b.services), b.total_cents, b.date, b.time]);
-    return r.rows[0];
+    return normRow(r.rows[0]);
   }
   const row = { id: db.seq.bookings++, ...b, status: 'pendente', created_at: new Date().toISOString() };
   db.mem.bookings.push(row);
   return row;
 }
 async function getBookings() {
-  if (db.useDb) return (await db.query('SELECT * FROM bookings ORDER BY date, time')).rows;
+  if (db.useDb) return (await db.query('SELECT * FROM bookings ORDER BY date, time')).rows.map(normRow);
   return [...db.mem.bookings].sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
 }
 async function setBookingStatus(id, status) {
   if (db.useDb) {
     const r = await db.query('UPDATE bookings SET status=$1 WHERE id=$2 RETURNING *', [status, id]);
-    return r.rows[0];
+    return normRow(r.rows[0]);
   }
   const b = db.mem.bookings.find(x => x.id === Number(id));
   if (b) b.status = status;
