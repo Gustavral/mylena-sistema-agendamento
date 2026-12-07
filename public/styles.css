@@ -1,0 +1,33 @@
+*{box-sizing:border-box}html,body{overflow-x:clip;margin:0;padding:0;background:#0b0b0f;color:#f5f0f4;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+body{line-height:1.5}
+a{color:#ff5da2}
+.wrap{max-width:680px;margin:0 auto;padding:0 14px 90px}
+header{text-align:center;padding:28px 10px 10px}
+h1{font-family:Georgia,serif;font-size:2rem;margin:0;color:#fff}
+h1 em{color:#ff2e88;font-style:normal}
+.sub{color:#ff8fbf;letter-spacing:.18em;text-transform:uppercase;font-size:.72rem}
+.hero{border:1px solid #ff2e88;border-radius:16px;padding:16px;background:linear-gradient(160deg,#1a0d16,#0b0b0f);overflow-wrap:anywhere}
+h2{color:#ff5da2;font-size:1.25rem;margin:22px 0 8px;overflow-wrap:anywhere}
+.card{background:#15131a;border:1px solid #2c2c38;border-radius:14px;padding:14px;margin:12px 0;overflow-wrap:anywhere;word-break:break-word}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid #ff2e88;background:#1d1018;color:#fff;border-radius:999px;padding:9px 12px;cursor:pointer;font-size:.92rem;max-width:100%;overflow-wrap:anywhere}
+.chip.sel{background:#ff2e88}
+.chip:disabled{opacity:.35;cursor:not-allowed;text-decoration:line-through}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cal-day{min-width:0;overflow:hidden;border:1px solid #333;border-radius:8px;background:#1d1d26;color:#fff;padding:6px 2px;cursor:pointer;font-size:.8rem;text-align:center}
+.cal-day small{display:block;font-size:.5rem;color:#ff8fbf;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cal-day:disabled{opacity:.3;cursor:not-allowed}
+.cal-day.sel{background:#ff2e88;border-color:#ff2e88}
+.cal-day.occ{opacity:.35;text-decoration:line-through}
+input,select{width:100%;padding:12px;border-radius:10px;border:1px solid #444;background:#0f0f14;color:#fff;font-size:1rem}
+label{display:block;margin:10px 0 4px;font-weight:600}
+button.cta{width:100%;padding:14px;border:0;border-radius:12px;background:#ff2e88;color:#fff;font-weight:700;font-size:1.05rem;cursor:pointer}
+button.ghost{width:100%;padding:12px;border:1px solid #ff2e88;border-radius:12px;background:transparent;color:#ff8fbf;cursor:pointer;margin-top:8px}
+.note{font-size:.9rem;color:#cbb8c2;overflow-wrap:anywhere}
+.price{color:#ff8fbf;font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+td,th{border-bottom:1px solid #2c2c38;padding:8px 4px;text-align:left;overflow-wrap:anywhere}
+.admin{border-top:2px solid #ff2e88;margin-top:30px;padding-top:10px}
+.badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:.75rem;background:#333}
+.badge.confirmado{background:#1d7a4d}.badge.pendente{background:#8a6d1d}.badge.cancelado,.badge.recusado{background:#7a1d2d}
+@media(max-width:460px){h1{font-size:1.6rem}.wrap{padding:0 10px 80px}.card{padding:12px}.cal-day{font-size:.72rem;padding:5px 1px}}
