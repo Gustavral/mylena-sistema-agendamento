@@ -26,7 +26,7 @@ function fallbackDays() {
   const days = [];
   [5, 6, 7, 8, 9, 12, 13, 14, 15, 16, 19, 20, 27, 28, 29, 30, 31]
     .forEach(d => days.push({ date: `2027-01-${String(d).padStart(2, '0')}`, city: 'Iguaba Grande', status: 'disponivel', blocked_times: '', occupied: [] }));
-  [22, 23, 24].forEach(d => days.push({ date: `2027-01-${String(d).padStart(2, '0')}`, city: 'Paracambi', status: 'disponivel', blocked_times: '', occupied: [] }));
+  [22, 23, 24, 25].forEach(d => days.push({ date: `2027-01-${String(d).padStart(2, '0')}`, city: 'Paracambi', status: 'disponivel', blocked_times: '', occupied: [] }));
   return days;
 }
 
@@ -285,6 +285,10 @@ function initLightbox() {
 }
 
 // ---------- Área da Mylena ----------
+// Login discreto no topo; depois do login abre o painel em tela cheia
+// com 3 abas: Pedidos, Agenda e Serviços e preços.
+// Formatação de datas: a API de disponibilidade devolve ISO
+// ("2027-01-05T00:00:00.000Z"); formatDate*() sempre exibem DD/MM/AAAA.
 const DIAS_CURTO = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
 const DIAS_LONGO = ['domingo', 'segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'sábado'];
 function parseYMD(d) { const p = normDate(d).split('-'); return p.length === 3 ? new Date(+p[0], +p[1] - 1, +p[2]) : null; }
@@ -323,6 +327,8 @@ function showAdminTab(tab) {
   });
   document.querySelectorAll('.admin-panel').forEach(p => { p.hidden = p.id !== 'admin-panel-' + tab; });
 }
+// Sessão da Mylena: só enquanto a página está aberta. Ao sair ou fechar
+// a página, desloga sozinho — na próxima visita ela loga de novo.
 window.addEventListener('pagehide', () => {
   try { navigator.sendBeacon('/api/admin/logout'); } catch (e) { /* sem conexão: a sessão morre com o cookie de sessão */ }
 });
