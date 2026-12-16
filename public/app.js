@@ -26,7 +26,7 @@ function fallbackDays() {
   const days = [];
   [5, 6, 7, 8, 9, 12, 13, 14, 15, 16, 19, 20, 27, 28, 29, 30, 31]
     .forEach(d => days.push({ date: `2027-01-${String(d).padStart(2, '0')}`, city: 'Iguaba Grande', status: 'disponivel', blocked_times: '', occupied: [] }));
-  [22, 23, 24, 25].forEach(d => days.push({ date: `2027-01-${String(d).padStart(2, '0')}`, city: 'Paracambi', status: 'disponivel', blocked_times: '', occupied: [] }));
+  [ 23, 24, 25].forEach(d => days.push({ date: `2027-01-${String(d).padStart(2, '0')}`, city: 'Paracambi', status: 'disponivel', blocked_times: '', occupied: [] }));
   return days;
 }
 
