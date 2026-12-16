@@ -346,6 +346,30 @@ function initAdminView() {
     b.addEventListener('click', () => showAdminTab(b.dataset.tab)));
   const sair = $('#admin-sair');
   if (sair) sair.addEventListener('click', adminLogout);
+  const addDayForm = $('#admin-add-day-form');
+  if (addDayForm) addDayForm.addEventListener('submit', async e => {
+    e.preventDefault();
+    const date = $('#admin-new-date').value;
+    const city = $('#admin-new-city').value;
+    const btn = $('#admin-add-day-btn');
+    const msg = $('#admin-add-day-msg');
+    if (!date) return;
+    btn.disabled = true; btn.textContent = 'Adicionando…';
+    try {
+      const r = await fetch('/api/admin/availability', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ date, city, status: 'disponivel' }),
+      });
+      if (!r.ok) throw new Error('falhou');
+      msg.textContent = `Pronto: ${fmtData(date)} aberto em ${city}.`;
+      msg.hidden = false;
+      loadAdmin(); load();
+    } catch (err) {
+      msg.textContent = 'Não consegui adicionar agora. Tente de novo.';
+      msg.hidden = false;
+    }
+    btn.disabled = false; btn.textContent = 'Adicionar dia aberto';
+  });
   view.addEventListener('click', async e => {
     const btn = e.target.closest('[data-action]');
     if (!btn || btn.disabled) return;
@@ -364,6 +388,14 @@ function initAdminView() {
       await fetch('/api/admin/availability', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ date: btn.dataset.date, city: btn.dataset.city, status: open ? 'fechado' : 'disponivel' }),
+      });
+      loadAdmin(); load();
+    }
+    if (action === 'toggle-city') {
+      btn.disabled = true;
+      await fetch('/api/admin/availability', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ date: btn.dataset.date, city: btn.dataset.city, status: btn.dataset.status }),
       });
       loadAdmin(); load();
     }
@@ -477,11 +509,13 @@ function bookingCard(b) {
 function dayCard(d) {
   const date = normDate(d.date);
   const open = d.status === 'disponivel';
+  const otherCity = d.city === 'Paracambi' ? 'Iguaba Grande' : 'Paracambi';
   return `<article class="adm-card adm-day">
     <div class="adm-day-top">
       <div><b>${formatDateLong(date)}</b><span class="adm-card-sub">${d.city}</span></div>
       <span class="adm-badge ${open ? 'aberto' : 'fechado'}">${open ? 'Aberto' : 'Fechado'}</span>
     </div>
+    <button type="button" class="adm-btn adm-btn-ghost" data-action="toggle-city" data-date="${date}" data-city="${otherCity}" data-status="${d.status}">Mudar para ${otherCity}</button>
     <button type="button" class="adm-btn ${open ? 'adm-btn-danger' : 'adm-btn-ok'}" data-action="toggle-day" data-date="${date}" data-city="${d.city}" data-open="${open}">${open ? 'Fechar dia' : 'Abrir dia'}</button>
   </article>`;
 }

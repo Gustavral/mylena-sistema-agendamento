@@ -406,7 +406,21 @@
           <div id="admin-bookings" class="admin-lista"><p class="adm-empty">Carregando…</p></div>
         </section>
         <section class="admin-panel" id="admin-panel-agenda" role="tabpanel" hidden>
-          <p class="admin-panel-intro">Toque em “Fechar dia” para bloquear um dia, e em “Abrir dia” para liberar de novo.</p>
+          <p class="admin-panel-intro">Adicione um dia novo, mude a cidade de um dia ou toque em “Fechar dia” para bloquear. O site atualiza na hora.</p>
+          <form class="adm-card adm-add-day" id="admin-add-day-form">
+            <b>Adicionar dia de atendimento</b>
+            <div class="adm-add-day-row">
+              <label>Dia <input type="date" id="admin-new-date" min="2027-01-01" max="2027-01-31" required /></label>
+              <label>Cidade
+                <select id="admin-new-city">
+                  <option value="Iguaba Grande">Iguaba Grande</option>
+                  <option value="Paracambi">Paracambi</option>
+                </select>
+              </label>
+            </div>
+            <button type="submit" class="adm-btn adm-btn-ok" id="admin-add-day-btn">Adicionar dia aberto</button>
+            <p class="adm-add-day-msg" id="admin-add-day-msg" role="status" hidden></p>
+          </form>
           <div id="admin-days" class="admin-lista"><p class="adm-empty">Carregando…</p></div>
         </section>
         <section class="admin-panel" id="admin-panel-servicos" role="tabpanel" hidden>
