@@ -16,12 +16,12 @@ const SERVICES = [
   { name: 'Manicure', price_cents: null, description: 'Valor a consultar com a Mylena no WhatsApp.' },
 ];
 
-// Janeiro/2027: Iguaba 5-9, 12-16, 19-20, 27-31; Paracambi 22-25. Dezembro fechado.
+// Janeiro/2027: Iguaba 5-9, 12-16, 19-20, 27-31; Paracambi 23-25. Dezembro fechado.
 function agenda() {
   const days = [];
   const iguaba = [5, 6, 7, 8, 9, 12, 13, 14, 15, 16, 19, 20, 27, 28, 29, 30, 31];
   iguaba.forEach(d => days.push({ date: `2027-01-${String(d).padStart(2, '0')}`, city: 'Iguaba Grande' }));
-  [22, 23, 24, 25].forEach(d => days.push({ date: `2027-01-${String(d).padStart(2, '0')}`, city: 'Paracambi' }));
+  [23, 24, 25].forEach(d => days.push({ date: `2027-01-${String(d).padStart(2, '0')}`, city: 'Paracambi' }));
   return days;
 }
 
